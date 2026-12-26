@@ -1,0 +1,21 @@
+{
+  "description": "Генератор штабов: ворота (файлы штаба нельзя создавать до трёх подтверждений человека) и напоминание о незаконченной сборке.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/vorota.mjs\"", "timeout": 10 }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/napominanie.mjs\"", "timeout": 10 }
+        ]
+      }
+    ]
+  }
+}
